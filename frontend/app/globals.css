@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ef;
+  --foreground: #24211f;
+  --ink: #1f1a17;
+  --highlight-a: #ffd9a6;
+  --highlight-b: #bae4df;
+  --highlight-c: #f4b9b2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--ink);
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 12%, #fffdf9 0%, transparent 36%),
+    radial-gradient(circle at 86% 8%, #ffffffcc 0%, transparent 34%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.aurora-bg {
+  background:
+    radial-gradient(35rem 35rem at 14% 18%, color-mix(in oklab, var(--highlight-a) 70%, white 30%), transparent 68%),
+    radial-gradient(34rem 34rem at 84% 22%, color-mix(in oklab, var(--highlight-b) 73%, white 27%), transparent 70%),
+    radial-gradient(30rem 30rem at 68% 78%, color-mix(in oklab, var(--highlight-c) 68%, white 32%), transparent 72%);
+  filter: blur(18px);
+  opacity: 0.8;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.stagger-enter {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+}
+
+.stagger-enter:nth-of-type(2) {
+  animation-delay: 0.14s;
+}
+
+.tilt-card {
+  transition: transform 320ms ease, box-shadow 320ms ease;
+}
+
+.tilt-card:hover {
+  transform: translateY(-4px) rotateX(1deg) rotateY(-1deg);
+  box-shadow: 0 34px 68px -40px rgba(24, 20, 16, 0.65);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.02);
+  }
 }
